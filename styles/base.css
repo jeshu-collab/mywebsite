@@ -1,0 +1,173 @@
+:root {
+  color-scheme: dark;
+  --bg: #09090b;
+  --surface: #111113;
+  --key: #1b1b1e;
+  --line: #27272a;
+  --rail: #36363b;
+  --ink: #fafafa;
+  --muted: #a1a1aa;
+  --dim: #92929d;
+  --cyan: #40d8ef;
+  --sun: #f97316;
+  --mono: "Geist Mono", ui-monospace, Consolas, monospace;
+  --pad: 32px;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fafafa;
+  --surface: white;
+  --key: #eeeef0;
+  --line: #d4d4d8;
+  --rail: #c3c3ca;
+  --ink: #09090b;
+  --muted: #52525b;
+  --dim: #63636d;
+  --cyan: #00748a;
+  --sun: #ba4804;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 16px;
+}
+body {
+  margin: 0;
+  isolation: isolate;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.65 Geist,
+    Arial,
+    sans-serif;
+}
+a,
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button {
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+a {
+  text-decoration: none;
+}
+svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+main {
+  width: min(740px, calc(100% - 28px));
+  margin: auto;
+  background:
+    repeating-linear-gradient(var(--rail) 0 5px, transparent 5px 10px) left/1px 100% no-repeat,
+    repeating-linear-gradient(var(--rail) 0 5px, transparent 5px 10px) right/1px 100% no-repeat;
+}
+.rule {
+  height: 1px;
+  position: relative;
+}
+.rule:before,
+.rule:after {
+  content: "";
+  position: absolute;
+}
+.rule:before {
+  width: 100vw;
+  left: calc(50% - 50vw);
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--rail) 0 5px, transparent 5px 10px);
+}
+.rule:after {
+  inset: -1px -1px auto;
+  height: 4px;
+  background:
+    linear-gradient(var(--dim) 0 0) left/4px 100% no-repeat,
+    linear-gradient(var(--dim) 0 0) right/4px 100% no-repeat;
+}
+header,
+.row,
+.brand,
+.key,
+.pill,
+.clock,
+.actions,
+.face,
+.plate,
+footer,
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+header,
+footer {
+  justify-content: space-between;
+  padding: 15px var(--pad);
+}
+.brand {
+  font: 500 15px var(--mono);
+  letter-spacing: -0.05em;
+}
+.brand svg {
+  width: 32px;
+  height: 29px;
+}
+.key,
+.pill,
+.plate,
+.flip {
+  border: 1px solid var(--rail);
+  border-radius: 7px;
+  background: var(--surface);
+  padding: 0 12px;
+  min-height: 36px;
+  justify-content: center;
+  font: 500 12px var(--mono);
+  box-shadow: 0 2px var(--line);
+}
+.key:hover,
+.pill:hover,
+.pad button:hover {
+  background: var(--key);
+  border-color: var(--dim);
+}
+.key:active,
+.pad button:active,
+.flip:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+#theme {
+  width: 38px;
+  padding: 0;
+}
+#theme svg {
+  width: 19px;
+  height: 19px;
+}
+[data-theme="dark"] #moon,
+[data-theme="light"] #day {
+  display: none;
+}

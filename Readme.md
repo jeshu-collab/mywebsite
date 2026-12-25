@@ -1,43 +1,34 @@
-# jaswanth // stardance portfolio build
+# Jaswanth’s engineering portfolio
 
-A simple, lightweight portfolio website I built for the Stardance tech event.
+A static portfolio built with semantic HTML, CSS, native JavaScript modules, SVG and Canvas. There is no bundling step or runtime package dependency.
 
-The main idea was to keep it minimal and fast, with a hacker-document kind of look. I wanted to avoid unnecessary libraries and have more control over the layout and animations.
+## Preview
 
-## the build
+From the repository root, run `python3 -m http.server 8080 --bind 127.0.0.1` or `npm start`, then open http://127.0.0.1:8080. Use HTTP because browsers restrict JavaScript module imports from `file://`.
 
-I initially tried using a 3D particle setup, but it felt unnecessary for the site. So I removed it and rebuilt the background and animations using pure CSS and vanilla JavaScript.
+## Editing the site
 
-This made the site much lighter and easier to manage.
+- `index.html` contains the page structure, bio, links, SVG artwork and dialog. A short inline script restores the saved theme before paint.
+- `src/main.js` initializes each feature and collects the commands for the palette.
+- `src/data/projects.js` defines project content and categories. Give each project a unique `id`. Use a `demo` key from `src/instruments.js` to add an interactive instrument.
+- `src/data/profile.js` contains experience, skills and engineering notes.
+- `src/portfolio.js` renders the disclosures, tags, filters and project commands.
+- `src/navigation.js`, `src/palette.js` and `src/identity.js` manage navigation, search, the clock, theme and clipboard actions.
+- `src/landscape.js` draws the header and footer. `styles/` separates shared tokens, layout, components, calendar, responsive rules and motion.
+- `src/activity.js` fetches and validates the public calendar via [GitHub Contributions API](https://github-contributions-api.jogruber.de/). The provider may cache results. `src/calendar.js` displays the latest valid response, falling back to local storage or the dated, verified GitHub snapshot in `src/data/snapshot.js`.
 
-## core features
+## Tests
 
-- **pure css dot-grid:** a lightweight warm parchment-style dot-grid with a mouse-following spotlight effect.
+Use Node.js 22 or newer. `npm test` runs the data checks without installing packages. For browser tests:
 
-- **clean landing page:** used CSS Grid to keep the main text properly centred across different screen sizes.
+```sh
+npm ci
+npx playwright install chromium
+npm run test:browser
+```
 
-- **typography:** uses `ibm plex mono` from Google Fonts.
+To use an installed Chrome instead of downloading Chromium, run `CHROME_PATH=/usr/bin/google-chrome npm run test:browser` after `npm ci`. Browser tests use the bundled calendar to avoid depending on the external service.
 
-- **scroll animations:** used `IntersectionObserver` to smoothly reveal sections and project cards when they come into view.
+## Deployment
 
-## the stack
-
-- **structure:** html5
-
-- **styling:** pure css3, css grid, css variables, masks
-
-- **logic:** vanilla javascript
-
-## running locally
-
-The project is completely self-contained.
-
-No build tools, package managers, or local dependencies are needed. The pages load their font from Google Fonts.
-
-1. Clone the repository.
-
-2. Open `index.html` in any modern browser.
-
----
-
-*engineered by jaswanth for the 2026 stardance event.*
+Serve `index.html`, `src/` and `styles/` together at the same relative paths. The older `about.html`, `contact.html` and `work.html` pages and their assets remain available at their existing URLs. GitHub Pages can serve the repository root directly from `main`.

@@ -1,0 +1,66 @@
+#map {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  margin: 18px 0 9px;
+}
+[data-level] {
+  aspect-ratio: 1;
+  background: var(--line);
+  border-radius: 1px;
+}
+[data-level="1"] {
+  background: color-mix(in srgb, var(--cyan) 25%, var(--line));
+}
+[data-level="2"] {
+  background: color-mix(in srgb, var(--cyan) 50%, var(--line));
+}
+[data-level="3"] {
+  background: color-mix(in srgb, var(--cyan) 75%, var(--line));
+}
+[data-level="4"] {
+  background: var(--cyan);
+}
+.legend {
+  gap: 5px;
+  justify-content: end;
+}
+.legend i {
+  width: 10px;
+}
+#github a,
+footer a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#github input {
+  width: 100%;
+  margin: 4px 0;
+}
+
+.activity-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#sync {
+  margin-top: 8px;
+}
+#map [aria-current] {
+  outline: 1px solid var(--ink);
+  z-index: 1;
+}
+#map span {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  #map span:hover {
+    outline: 1px solid var(--cyan);
+    z-index: 2;
+  }
+}
